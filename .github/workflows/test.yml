@@ -1,0 +1,47 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  unit:
+    if: github.event.repository.visibility == 'public'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ['3.12', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -v
+      - run: python agentenv.py --help
+      - run: python agentenv.py --version
+  beta:
+    needs: unit
+    if: >-
+      success() && needs.unit.result == 'success' &&
+      github.repository == 'ontaraai1207/agentenv-compare' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      github.event.head_commit.message == 'Release AgentEnv Compare v0.1.0-beta.1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Publish the tested commit as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq '.sha')" = "$GITHUB_SHA"
+          tag=v0.1.0-beta.1
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq 'length')" = 0
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title "AgentEnv Compare $tag" \
+            --notes "Compare executable resolution in a terminal and an AI coding agent using Python 3.12+ and the standard library. Download the source archive and follow the README. Snapshots omit absolute paths by default. Use compare --json --check for automation. This beta checks lookup only. It does not verify tool versions or execution."

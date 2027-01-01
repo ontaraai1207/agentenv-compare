@@ -1,0 +1,11 @@
+Synthetic Linux example with temporary PATH directories
+
+AgentEnv Compare 0.1.0-beta.1
+Human: Linux | Agent: Linux
+
+git          missing_in_agent - Compare the agent's PATH with your terminal's PATH. Check the shell and installation.
+node         different_path - Compare the resolved installs and their versions locally.
+rg           missing_in_both - Neither process resolves this command.
+
+The diagnostic did not launch any detected tools.
+Shell aliases, versions, permissions, sandbox execution and runtime behavior are not verified.

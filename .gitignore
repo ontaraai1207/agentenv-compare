@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+human.json
+agent.json
+*.snapshot.json
+# Also protect custom snapshot names.
+*.json
