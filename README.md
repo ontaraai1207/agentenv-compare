@@ -2,6 +2,8 @@
 
 [![Tests](https://github.com/ontaraai1207/agentenv-compare/actions/workflows/test.yml/badge.svg)](https://github.com/ontaraai1207/agentenv-compare/actions/workflows/test.yml)
 
+[Download the beta](https://github.com/ontaraai1207/agentenv-compare/releases/tag/v0.1.0-beta.1) · [Share what happened](https://github.com/ontaraai1207/agentenv-compare/issues/1) · [Try a first contribution](https://github.com/ontaraai1207/agentenv-compare/issues/2)
+
 Git works in your terminal. Your AI coding agent says it can't find Git. **Which tools can each process see, and do they resolve to the same place?**
 
 AgentEnv Compare checks command lookup with one Python script. It works offline, uses only the standard library and never launches the tools it finds.
