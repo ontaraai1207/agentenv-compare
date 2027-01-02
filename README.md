@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/ontaraai1207/agentenv-compare/actions/workflows/test.yml/badge.svg)](https://github.com/ontaraai1207/agentenv-compare/actions/workflows/test.yml)
 
-[Download the beta](https://github.com/ontaraai1207/agentenv-compare/releases/tag/v0.1.0-beta.1) · [Share what happened](https://github.com/ontaraai1207/agentenv-compare/issues/1) · [Try a first contribution](https://github.com/ontaraai1207/agentenv-compare/issues/2)
+[Download the beta](https://github.com/ontaraai1207/agentenv-compare/releases/tag/v0.1.0-beta.1) · [Share what happened](https://github.com/ontaraai1207/agentenv-compare/issues/1) · [Contribute a test case](CONTRIBUTING.md)
 
 Git works in your terminal. Your AI coding agent says it can't find Git. **Which tools can each process see, and do they resolve to the same place?**
 
@@ -15,6 +15,16 @@ AgentEnv Compare checks command lookup with one Python script. It works offline,
 | rg | `missing_in_both` | Check the command name and installation in both environments. |
 
 [Full example](DEMO.txt) generated with temporary Linux directories and placeholder files.
+
+## Try it with one command
+
+From the extracted repository, run this with Python 3.12+.
+
+```sh
+python -m unittest -v test_agentenv.CompareTests.test_cli_process_mismatch
+```
+
+The test creates temporary directories, simulates two different search paths and checks the CLI's JSON output. An `OK` means it detected a missing Git command and a different Node path in the example. Your installed tools stay untouched. [See the example report](DEMO.txt).
 
 ## Compare two environments
 
