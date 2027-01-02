@@ -21,6 +21,31 @@ class CompareTests(unittest.TestCase):
         got = {x["tool"]: x["status"] for x in a.compare(human, agent)["results"]}
         self.assertEqual(got, {"git":"same_path", "node":"different_path", "npm":"agent_only", "rg":"missing_in_both", "uv":"missing_in_agent", "python":"not_compared"})
 
+    def test_compare_resolves_symlinks_but_not_identical_copies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            original = Path(directory) / "original"
+            duplicate = Path(directory) / "duplicate"
+            link = Path(directory) / "alias"
+            original.write_bytes(b"placeholder")
+            duplicate.write_bytes(original.read_bytes())
+
+            def capture(role, path):
+                with patch.object(a.shutil, "which", return_value=str(path)):
+                    return a.capture(role, ["git"])
+
+            human = capture("human", original)
+            with self.subTest(case="independent copy"):
+                report = a.compare(human, capture("agent", duplicate))
+                self.assertEqual(report["results"][0]["status"], "different_path")
+
+            with self.subTest(case="symlink"):
+                try:
+                    link.symlink_to(original)
+                except (OSError, NotImplementedError):
+                    self.skipTest("File symlinks unavailable")
+                report = a.compare(human, capture("agent", link))
+                self.assertEqual(report["results"][0]["status"], "same_path")
+
     def test_different_os_warning(self):
         got = a.compare(snap("human", {}, "Windows"), snap("agent", {}, "Linux"))
         self.assertIn("may be expected", a.render(got))
