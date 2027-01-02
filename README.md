@@ -14,7 +14,7 @@ AgentEnv Compare checks command lookup with one Python script. It works offline,
 | node | `different_path` | Check for a version manager or a second installation. |
 | rg | `missing_in_both` | Check the command name and installation in both environments. |
 
-[Full example](DEMO.txt) generated with temporary Linux directories and placeholder files.
+[Run a three-command PATH experiment](https://ontaraai1207.github.io/context-weigh/same-command.html) with temporary files, or [read the sample output](DEMO.txt).
 
 ## Try it with one command
 
